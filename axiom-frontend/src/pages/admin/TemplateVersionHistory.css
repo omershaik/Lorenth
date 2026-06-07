@@ -1,0 +1,345 @@
+@import '../../styles/tokens.css';
+
+/* ── Back button ─────────────────────────────────────────────────── */
+.tvh-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--on-surface-subtle);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.tvh-back-btn:hover { color: var(--on-surface); }
+
+/* ── Tab pills ───────────────────────────────────────────────────── */
+.tvh-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tvh-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--on-surface-subtle);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.tvh-tab:hover {
+  color: var(--on-surface);
+  border-color: rgba(255,255,255,0.25);
+}
+
+.tvh-tab.active {
+  background: rgba(201,168,76,0.08);
+}
+
+/* ── Active version banner ───────────────────────────────────────── */
+.tvh-active-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  background: rgba(74, 222, 128, 0.05);
+  margin-bottom: 1.25rem;
+}
+
+.tvh-active-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.tvh-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #4ade80;
+  letter-spacing: 0.02em;
+}
+
+.tvh-active-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tvh-active-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.tvh-active-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.73rem;
+  color: var(--on-surface-subtle);
+}
+
+.tvh-preview-btn {
+  white-space: nowrap;
+}
+
+/* ── Version list ────────────────────────────────────────────────── */
+.tvh-list {
+  background: var(--surface-container-low);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tvh-list-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr 0.7fr 1.2fr;
+  padding: 0.7rem 1.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--on-surface-subtle);
+  background: var(--surface-container);
+  border-bottom: 1px solid var(--border);
+}
+
+.tvh-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr 0.7fr 1.2fr;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+.tvh-row:last-child { border-bottom: none; }
+.tvh-row:hover { background: rgba(255,255,255,0.02); }
+
+.tvh-row.active-row {
+  background: rgba(201, 168, 76, 0.04);
+  border-left: 3px solid var(--primary);
+  padding-left: calc(1.25rem - 3px);
+}
+
+/* ── Version cell ────────────────────────────────────────────────── */
+.tvh-version-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tvh-version-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.tvh-row-active-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: rgba(201, 168, 76, 0.12);
+  color: var(--primary);
+  letter-spacing: 0.02em;
+}
+
+.tvh-restored-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+  letter-spacing: 0.02em;
+}
+
+.tvh-version-note {
+  font-size: 0.77rem;
+  color: var(--on-surface-subtle);
+  line-height: 1.4;
+}
+
+.tvh-version-file {
+  font-size: 0.72rem;
+  color: var(--on-surface-subtle);
+  opacity: 0.6;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* ── Generic cells ───────────────────────────────────────────────── */
+.tvh-cell {
+  font-size: 0.82rem;
+  color: var(--on-surface);
+}
+
+.tvh-cell.subtle { color: var(--on-surface-subtle); }
+
+.tvh-user {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--on-surface);
+}
+
+.tvh-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.15);
+  color: var(--primary);
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Actions cell ────────────────────────────────────────────────── */
+.tvh-actions-cell {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.tvh-action-btn {
+  font-size: 0.75rem !important;
+  padding: 0.28rem 0.7rem !important;
+}
+
+.tvh-action-btn.restore {
+  color: var(--primary) !important;
+  border-color: rgba(201, 168, 76, 0.3) !important;
+}
+
+.tvh-action-btn.restore:hover {
+  background: rgba(201, 168, 76, 0.08) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   RESTORE MODAL
+══════════════════════════════════════════════════════════════════ */
+
+.tvh-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.tvh-modal {
+  background: var(--surface-container-low);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.tvh-modal-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(251, 191, 36, 0.1);
+  color: #fbbf24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tvh-modal-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.tvh-modal-desc {
+  font-size: 0.83rem;
+  color: var(--on-surface-subtle);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.tvh-modal-desc strong {
+  color: var(--on-surface);
+  font-weight: 600;
+}
+
+.tvh-modal-detail {
+  background: var(--surface-container);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tvh-modal-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.78rem;
+}
+
+.tvh-modal-detail-row span:first-child {
+  color: var(--on-surface-subtle);
+}
+
+.tvh-modal-detail-row span:last-child {
+  color: var(--on-surface);
+  font-weight: 500;
+  text-align: right;
+}
+
+.tvh-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.tvh-restore-confirm-btn {
+  background: rgba(251, 191, 36, 0.15) !important;
+  border-color: rgba(251, 191, 36, 0.3) !important;
+  color: #fbbf24 !important;
+}
+
+.tvh-restore-confirm-btn:hover {
+  background: rgba(251, 191, 36, 0.25) !important;
+}

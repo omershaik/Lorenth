@@ -1,0 +1,546 @@
+@import '../styles/tokens.css';
+
+/* ── Page shell ──────────────────────────────────────────────────── */
+.settings-page {
+  min-height: 100vh;
+  background: var(--surface-base);
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.settings-inner {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2rem;
+  width: 100%;
+  max-width: 960px;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .settings-inner { grid-template-columns: 1fr; }
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────────── */
+.settings-sidebar {
+  background: var(--surface-container-low);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 2rem;
+}
+
+.settings-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--on-surface-subtle);
+  font-size: 0.83rem;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: color 0.15s, background 0.15s;
+  font-family: 'Inter', sans-serif;
+}
+
+.settings-tab-btn:hover {
+  color: var(--on-surface);
+  background: rgba(255,255,255,0.04);
+}
+
+.settings-tab-btn.active {
+  background: rgba(201, 168, 76, 0.1);
+  color: var(--primary);
+}
+
+.settings-tab-btn.logout {
+  color: #ef4444;
+  opacity: 0.75;
+}
+
+.settings-tab-btn.logout:hover {
+  background: rgba(239, 68, 68, 0.08);
+  opacity: 1;
+}
+
+.settings-tab-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.5rem 0.25rem;
+}
+
+/* ── Content area ────────────────────────────────────────────────── */
+.settings-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.settings-tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.settings-section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0 0 0.5rem;
+}
+
+/* ── Save bar ────────────────────────────────────────────────────── */
+.settings-save-bar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.settings-save-btn {
+  padding: 0.5rem 1.4rem;
+  background: var(--primary);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: opacity 0.15s;
+}
+
+.settings-save-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.settings-save-btn:hover:not(:disabled) { opacity: 0.88; }
+
+/* ── Card section ────────────────────────────────────────────────── */
+.settings-card-section {
+  background: var(--surface-container-low);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.settings-card-heading {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  margin: 0 0 0.1rem;
+}
+
+/* ── Form fields ─────────────────────────────────────────────────── */
+.settings-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 520px) {
+  .settings-form-row { grid-template-columns: 1fr; }
+}
+
+.settings-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.settings-form-field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--on-surface-subtle);
+  letter-spacing: 0.01em;
+}
+
+.settings-form-field input,
+.settings-form-field select {
+  padding: 0.52rem 0.75rem;
+  background: var(--surface-container);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--on-surface);
+  font-size: 0.85rem;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.15s;
+}
+
+.settings-form-field input:focus,
+.settings-form-field select:focus {
+  outline: none;
+  border-color: rgba(201, 168, 76, 0.5);
+}
+
+.settings-form-field input.readonly {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.settings-field-hint {
+  font-size: 0.72rem;
+  color: var(--on-surface-subtle);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ── Profile photo ───────────────────────────────────────────────── */
+.profile-photo-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.profile-avatar-wrap { flex-shrink: 0; }
+
+.profile-avatar-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border);
+}
+
+.profile-avatar-placeholder {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.15);
+  color: var(--primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.02em;
+  border: 2px solid rgba(201, 168, 76, 0.25);
+}
+
+.photo-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.photo-upload-btn:hover {
+  border-color: rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.04);
+}
+
+.photo-hint {
+  font-size: 0.7rem;
+  color: var(--on-surface-subtle);
+  margin: 0.3rem 0 0;
+}
+
+/* ── Toggle field ────────────────────────────────────────────────── */
+.settings-toggle-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-toggle-field:last-child { border-bottom: none; }
+
+.settings-toggle-field label {
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.settings-toggle {
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  flex-shrink: 0;
+  transition: background 0.2s, justify-content 0s;
+}
+
+.settings-toggle.on  { background: var(--primary); justify-content: flex-end; }
+.settings-toggle.off { background: rgba(255,255,255,0.1); justify-content: flex-start; }
+
+.toggle-knob {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* ── Action button ───────────────────────────────────────────────── */
+.settings-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.settings-action-btn:hover {
+  border-color: rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.04);
+}
+
+.settings-action-btn.danger {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.settings-action-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.06);
+}
+
+/* ── Danger zone ─────────────────────────────────────────────────── */
+.settings-card-section.danger {
+  border-color: rgba(239, 68, 68, 0.2);
+  background: rgba(239, 68, 68, 0.03);
+}
+
+.danger-heading { color: #ef4444 !important; }
+
+.danger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.danger-action-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  margin-bottom: 0.25rem;
+}
+
+.danger-action-desc {
+  font-size: 0.77rem;
+  color: var(--on-surface-subtle);
+  line-height: 1.4;
+  max-width: 360px;
+}
+
+.danger-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  color: #ef4444;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.danger-delete-btn:hover { background: rgba(239, 68, 68, 0.18); }
+
+/* ── Security tab ────────────────────────────────────────────────── */
+.session-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.session-row:last-of-type { border-bottom: none; }
+
+.session-device {
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  margin-bottom: 0.2rem;
+}
+
+.session-meta {
+  font-size: 0.73rem;
+  color: var(--on-surface-subtle);
+}
+
+.session-current-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+  white-space: nowrap;
+}
+
+/* ── Billing tab ─────────────────────────────────────────────────── */
+.billing-plan-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.billing-plan-name-lg {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin-bottom: 0.2rem;
+}
+
+.billing-plan-price {
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.billing-plan-renew {
+  font-size: 0.73rem;
+  color: var(--on-surface-subtle);
+}
+
+/* ── Delete account modal ────────────────────────────────────────── */
+.settings-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.settings-modal-box {
+  background: var(--surface-container-low);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.settings-modal-box h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ef4444;
+  margin: 0;
+}
+
+.settings-modal-box p {
+  font-size: 0.82rem;
+  color: var(--on-surface-subtle);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.modal-confirm-label {
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  color: var(--on-surface) !important;
+}
+
+.settings-modal-box input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface-container);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--on-surface);
+  font-size: 0.85rem;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+.settings-modal-box input:focus {
+  outline: none;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.modal-cancel-btn {
+  padding: 0.48rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--on-surface-subtle);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.modal-cancel-btn:hover {
+  color: var(--on-surface);
+  border-color: rgba(255,255,255,0.25);
+}
+
+.modal-delete-btn {
+  padding: 0.48rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  color: #ef4444;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.modal-delete-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.modal-delete-btn:hover:not(:disabled) { background: rgba(239, 68, 68, 0.18); }

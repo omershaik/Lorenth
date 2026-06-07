@@ -1,0 +1,338 @@
+@import '../../styles/tokens.css';
+
+.app-layout {
+  display: flex;
+  height: 100vh;
+  background: var(--bg-primary, #0a0a0a);
+}
+
+/* ===== SIDEBAR ===== */
+.app-sidebar {
+  width: 240px;
+  background: var(--bg-primary, #0a0a0a);
+  border-right: 1px solid rgba(201, 168, 76, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  z-index: 10;
+}
+
+/* Sidebar Header / Logo */
+.sidebar-header {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+}
+
+.sidebar-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/* New Report Button */
+.sidebar-new-report-btn {
+  margin: 16px 12px;
+  padding: 12px 16px;
+  background: var(--accent-gold, #c9a84c);
+  color: var(--bg-primary, #0a0a0a);
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.sidebar-new-report-btn:hover {
+  background: #dab876;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(201, 168, 76, 0.25);
+}
+
+.sidebar-new-report-btn:active {
+  transform: translateY(0);
+}
+
+/* Navigation */
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  width: 100%;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted, #9d9d9d);
+  background: transparent;
+  border: none;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 14px;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.nav-item:hover {
+  color: #ffffff;
+}
+
+.nav-item.active {
+  color: #ffffff;
+  background: rgba(201, 168, 76, 0.08);
+  border-left-color: var(--accent-gold, #c9a84c);
+}
+
+.nav-item svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.nav-label {
+  flex: 1;
+}
+
+/* Sidebar Divider */
+.sidebar-divider {
+  height: 1px;
+  background: rgba(201, 168, 76, 0.1);
+  margin: 12px 0;
+}
+
+/* Usage Section */
+.sidebar-usage {
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.usage-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--text-muted, #9d9d9d);
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.usage-progress-container {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.usage-circle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.usage-circle-bg {
+  stroke: rgba(255, 255, 255, 0.1);
+  fill: none;
+  stroke-width: 3;
+}
+
+.usage-circle-progress {
+  stroke: var(--accent-gold, #c9a84c);
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dasharray 0.3s ease;
+}
+
+.usage-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.usage-number {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.usage-total {
+  font-size: 11px;
+  color: var(--text-muted, #9d9d9d);
+}
+
+.usage-desc {
+  font-size: 11px;
+  color: var(--text-muted, #9d9d9d);
+  text-transform: lowercase;
+}
+
+/* Upgrade Link */
+.sidebar-upgrade-link {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--accent-gold, #c9a84c);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  margin: 8px 0;
+}
+
+.sidebar-upgrade-link:hover {
+  color: #dab876;
+  text-decoration: underline;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid rgba(201, 168, 76, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+/* User Info */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-gold, #c9a84c), #9d8a4a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg-primary, #0a0a0a);
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.user-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.user-email {
+  font-size: 10px;
+  color: var(--text-muted, #9d9d9d);
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0;
+}
+
+/* Logout Button */
+.logout-btn {
+  padding: 6px 8px;
+  background: transparent;
+  color: var(--text-muted, #9d9d9d);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.logout-btn:hover {
+  color: #ffffff;
+  border-color: rgba(201, 168, 76, 0.2);
+  background: rgba(201, 168, 76, 0.05);
+}
+
+/* Main Content */
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--bg-primary, #0a0a0a);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar Styling */
+.app-sidebar::-webkit-scrollbar,
+.app-main::-webkit-scrollbar {
+  width: 6px;
+}
+
+.app-sidebar::-webkit-scrollbar-track,
+.app-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-sidebar::-webkit-scrollbar-thumb,
+.app-main::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.15);
+  border-radius: 3px;
+}
+
+.app-sidebar::-webkit-scrollbar-thumb:hover,
+.app-main::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 76, 0.25);
+}
+
+@media (max-width: 768px) {
+  .app-sidebar {
+    width: 200px;
+  }
+
+  .sidebar-logo {
+    font-size: 18px;
+  }
+
+  .nav-item {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}

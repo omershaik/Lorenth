@@ -1,0 +1,107 @@
+version: '3.8'
+
+services:
+  # ========================================================================
+  # PostgreSQL Database
+  # ========================================================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: axiom-postgres
+    environment:
+      POSTGRES_DB: axiom
+      POSTGRES_USER: axiom
+      POSTGRES_PASSWORD: axiom_dev
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U axiom"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - axiom-network
+
+  # ========================================================================
+  # Redis Cache
+  # ========================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: axiom-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - axiom-network
+
+  # ========================================================================
+  # FastAPI Application
+  # ========================================================================
+  api:
+    build: .
+    container_name: axiom-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      # Database
+      DATABASE_URL: postgresql://axiom:axiom_dev@postgres:5432/axiom
+      REDIS_URL: redis://redis:6379/0
+
+      # Server
+      ENVIRONMENT: development
+      DEBUG: "true"
+
+      # Security (override with real values in production)
+      SECRET_KEY: ${SECRET_KEY:-dev-secret-key-change-in-production}
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      REFRESH_TOKEN_EXPIRE_DAYS: 7
+
+      # Frontend
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+
+      # Stripe (override in .env)
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      STRIPE_PRICE_STARTER_MONTHLY: ${STRIPE_PRICE_STARTER_MONTHLY:-price_placeholder}
+      STRIPE_PRICE_STARTER_YEARLY: ${STRIPE_PRICE_STARTER_YEARLY:-price_placeholder}
+      STRIPE_PRICE_PROFESSIONAL_MONTHLY: ${STRIPE_PRICE_PROFESSIONAL_MONTHLY:-price_placeholder}
+      STRIPE_PRICE_PROFESSIONAL_YEARLY: ${STRIPE_PRICE_PROFESSIONAL_YEARLY:-price_placeholder}
+      STRIPE_PRICE_ENTERPRISE_MONTHLY: ${STRIPE_PRICE_ENTERPRISE_MONTHLY:-price_placeholder}
+      STRIPE_PRICE_ENTERPRISE_YEARLY: ${STRIPE_PRICE_ENTERPRISE_YEARLY:-price_placeholder}
+
+      # OpenAI
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-sk-placeholder}
+
+      # Upgrade URL
+      UPGRADE_URL: ${UPGRADE_URL:-http://localhost:3000/pricing}
+
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app/app
+      - ./alembic:/app/alembic
+      - exports_data:/tmp/axiom_exports
+    networks:
+      - axiom-network
+    env_file:
+      - .env
+
+volumes:
+  postgres_data:
+  redis_data:
+  exports_data:
+
+networks:
+  axiom-network:
+    driver: bridge

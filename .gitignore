@@ -1,0 +1,47 @@
+# Secrets — NEVER commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets*
+
+# Databases (may contain user data/PII — do not publish)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# Node / frontend
+node_modules/
+dist/
+build/
+.vite/
+vite.config.js.timestamp-*.mjs
+
+# Exports / large artifacts
+*.zip
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Internal docs / PRDs / generated reports / screenshots (keep local, not in public repo)
+*.docx
+*.pptx
+*.pdf
+AGENTS.md
+axiom-product-brief.md
+axiom-research-platform.html
+*Report*.md
+Big 4 Level Report*

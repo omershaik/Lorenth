@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # ========================================================================
+  # FastAPI Backend (SQLite mode - no Postgres/Redis needed)
+  # ========================================================================
+  api:
+    build: ./axiom-backend
+    container_name: axiom-api
+    environment:
+      USE_SQLITE: "1"
+      ENVIRONMENT: development
+      DEBUG: "true"
+      SECRET_KEY: ${SECRET_KEY:-dev-secret-key-change-in-production}
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      REFRESH_TOKEN_EXPIRE_DAYS: 7
+      FRONTEND_URL: http://localhost:5173
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./axiom-backend/app:/app/app
+      - ./axiom-backend/static:/app/static
+    env_file:
+      - ./axiom-backend/.env
+
+  # ========================================================================
+  # Vite Frontend Dev Server
+  # ========================================================================
+  frontend:
+    image: node:20-alpine
+    container_name: axiom-frontend
+    working_dir: /app
+    environment:
+      VITE_API_TARGET: http://api:8000
+    command: sh -c "npm install && npx vite --host 0.0.0.0 --port 5173"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./axiom-frontend:/app
+      - frontend_node_modules:/app/node_modules
+    depends_on:
+      - api
+
+volumes:
+  frontend_node_modules:

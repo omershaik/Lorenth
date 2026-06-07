@@ -1,0 +1,384 @@
+/* ===================================================
+   BriefLibraryPage.css  —  Public Brief Library
+   =================================================== */
+
+/* ---- Page shell ---- */
+.bl-page {
+  min-height: 100vh;
+  background: #0a0a0a;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---- Top nav ---- */
+.bl-topnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 60px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  position: sticky;
+  top: 0;
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(12px);
+  z-index: 50;
+}
+
+.bl-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.bl-logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.bl-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.bl-nav-link {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.bl-nav-link:hover { color: rgba(255, 255, 255, 0.85); }
+.bl-nav-link.active { color: #fff; font-weight: 500; }
+
+.bl-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bl-signin-btn {
+  padding: 0.45rem 1.1rem;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.bl-signin-btn:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+.bl-cta-btn {
+  padding: 0.45rem 1.1rem;
+  background: #c9a84c;
+  border: none;
+  border-radius: 8px;
+  color: #0a0a0a;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.bl-cta-btn:hover {
+  background: #d4b35a;
+  transform: translateY(-1px);
+}
+
+/* ---- Main content ---- */
+.bl-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 5rem;
+}
+
+/* ---- Page header ---- */
+.bl-page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.bl-page-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin: 0 0 0.6rem;
+  line-height: 1.15;
+}
+
+.bl-page-desc {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0 0 2rem;
+}
+
+/* ---- Search bar ---- */
+.bl-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  transition: border-color 0.15s;
+}
+
+.bl-search-wrap:focus-within {
+  border-color: rgba(201, 168, 76, 0.4);
+}
+
+.bl-search-icon {
+  color: rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+}
+
+.bl-search-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+}
+
+.bl-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---- Category pills ---- */
+.bl-categories {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.bl-cat-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.825rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Inter', sans-serif;
+}
+
+.bl-cat-pill:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.bl-cat-pill.active {
+  background: rgba(201, 168, 76, 0.12);
+  border-color: rgba(201, 168, 76, 0.5);
+  color: #c9a84c;
+}
+
+/* ---- Brief cards grid ---- */
+.bl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ---- Brief card ---- */
+.bl-card {
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bl-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #141414;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.bl-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bl-card-badge {
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.bl-card-title {
+  font-size: 0.975rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.bl-card-desc {
+  font-size: 0.825rem;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.6;
+  margin: 0;
+  flex: 1;
+}
+
+.bl-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bl-card-uses {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---- Star rating ---- */
+.bl-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #c9a84c;
+}
+
+/* ---- Create custom brief card ---- */
+.bl-create-card {
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.6rem;
+  min-height: 200px;
+}
+
+.bl-create-card:hover {
+  border-color: rgba(201, 168, 76, 0.3);
+  background: rgba(201, 168, 76, 0.03);
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.bl-create-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 0.25rem;
+  transition: all 0.2s;
+}
+
+.bl-create-card:hover .bl-create-icon {
+  background: rgba(201, 168, 76, 0.08);
+  border-color: rgba(201, 168, 76, 0.25);
+  color: #c9a84c;
+}
+
+.bl-create-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+  transition: color 0.2s;
+}
+
+.bl-create-card:hover .bl-create-title {
+  color: #c9a84c;
+}
+
+.bl-create-desc {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.3);
+  margin: 0;
+}
+
+/* ---- Empty state ---- */
+.bl-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.3);
+  gap: 1rem;
+}
+
+.bl-empty p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.bl-clear-btn {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Inter', sans-serif;
+}
+
+.bl-clear-btn:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .bl-topnav { padding: 0 1.25rem; }
+  .bl-nav-links { display: none; }
+  .bl-main { padding: 2.5rem 1.25rem 4rem; }
+  .bl-page-title { font-size: 1.9rem; }
+  .bl-grid { grid-template-columns: 1fr; }
+}
