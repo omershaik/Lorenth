@@ -1,5 +1,5 @@
 <h1 align="center">◆ Lorenth</h1>
-<p align="center"><b>Research Intelligence Platform — "Big-4-level" research reports, for everyone.</b><br>
+<p align="center"><b>An agentic research system for structured, sourced reports.</b><br>
 <i>Describe a topic; Lorenth runs the research and produces a structured, sourced report as a document, deck, or PDF.</i></p>
 
 <p align="center">
@@ -15,9 +15,9 @@
 
 ## What it is
 
-Lorenth turns a research question into a polished, sourced report — the kind a Big-4 analyst would produce — through an **agentic pipeline**: it plans the research, gathers live evidence (web + market data), synthesizes cited findings, and renders a structured report you can export as a document, slide deck, or PDF. The thesis (from the PRD): *the same rigour and structure for a student writing their first market report and a partner preparing a board deck — democratised by a freemium model.*
+Lorenth turns a research question into a structured, sourced report through an **agentic pipeline**. It plans the work, gathers current evidence, synthesizes cited findings, and renders a report that can be exported as a document, presentation, or PDF.
 
-> Built by a product-minded founder using AI coding tools (Claude Code, Cursor, Codex, Gemini) — product & architecture led, AI-assisted.
+> Developed through CodeSpellStudio. Mohammed Omer Shaik led the product workflow, system architecture, implementation, testing, and release decisions using AI assisted development tools.
 
 ---
 
@@ -95,8 +95,8 @@ cp .env.example axiom-backend/.env     # fill in keys (Claude, Perplexity, etc.)
 ```
 See `RUNNING_LOCALLY.md` for the full local setup.
 
-## Status & roadmap
-MVP. The core research → report → export pipeline works; freemium tiers and the template/version-history system are in progress.
+## Status and roadmap
+MVP. The core research, report, and export pipeline works. Freemium tiers and the template and version history system remain incomplete.
 
 ## License
 MIT.
